@@ -310,6 +310,20 @@ body {
     transform: translate(-4px, -1px);
   }
 }
+.gallery-reel {
+  scrollbar-width: thin;
+  scrollbar-color: rgb(255 255 255 / 0.25) transparent;
+}
+.gallery-reel::-webkit-scrollbar {
+  height: 6px;
+}
+.gallery-reel::-webkit-scrollbar-thumb {
+  border-radius: 9999px;
+  background: rgb(255 255 255 / 0.25);
+}
+.gallery-tile {
+  isolation: isolate;
+}
 .music-slider {
   appearance: none;
   height: 0.3rem;

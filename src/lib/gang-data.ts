@@ -7,6 +7,7 @@ export const HOME_BG_VIDEO = "/bg-s2s.mp4";
 export const NAV = [
   { to: "/", label: "الرئيسية" },
   { to: "/members", label: "الأعضاء" },
+  { to: "/gallery", label: "المعرض" },
   { to: "/videos", label: "الفيديوهات" },
   { to: "/streamers", label: "الستريمرز" },
   { to: "/rules", label: "القوانين" },
@@ -16,54 +17,124 @@ export const NAV = [
 export const PAGE_NAMES: Record<string, string> = {
   "/": "الرئيسية",
   "/members": "الأعضاء",
+  "/gallery": "المعرض",
   "/videos": "الفيديوهات",
   "/streamers": "الستريمرز",
   "/rules": "القوانين",
   "/apply": "التقديم",
 };
 
-export const KING = {
-  name: "عبسي",
-  role: "THE KING",
-  tag: "#000",
-  bio: {
-    ar: "الكنج — صاحب الكلمة الأخيرة وهيبة شوارع لوس سانتوس.",
-    en: "The King — final word and the presence of Los Santos streets.",
-  },
-  image: "/members/anas.jpg",
+/** Screenshots / stills from `public/ss`. */
+export const GALLERY = [
+  "South_Side_Crew_by_the_Coast.png",
+  "IMG_20260718_112229.png",
+  "Screenshot_2026-11-22_085507.png",
+  "Screenshot_2026-10-20_200122.png",
+  "4A6EABCE-93BD-4FB8-969E-5E17E52FC246.png",
+  "99b781c8-1f88-4ead-bd24-92eecb478a79.png",
+  "CB764012-B153-436B-B9C4-87EAE9872AA8.png",
+  "file_0000000036808210a0e2f5588319d1c5.png",
+  "file_000000004fe481f484dedd4d10129039.png",
+  "file_00000000a44c81f49d41d95ef2bac8ff.png",
+  "file_00000000ae7c81f4b878658d955e4ac8.png",
+  "file_00000000c02c82469e48006f78126051.png",
+  "file_00000000c33881f4a56d97069e631f5d.png",
+  "file_00000000d9d08246924dd40fc26c6929.png",
+  "file_00000000eebc81f49267b910c213bef8.png",
+  "file_00000000f71081f49e9b7d10fea71d9d.png",
+].map((file) => ({
+  src: `/ss/${file}`,
+  alt: file.replace(/\.[^.]+$/, "").replace(/_/g, " "),
+}));
+
+export type MemberPerson = {
+  name: string;
+  role: string;
+  tag?: string;
+  bio?: { ar: string; en: string };
+  image: string;
 };
 
-export const BOSS = {
-  name: "Anas",
-  role: "BOSS",
-  tag: "#001",
-  bio: {
-    ar: "بوس العصابة، يدير الشغل اليومي ويوزع الأوامر في الميدان.",
-    en: "Gang boss — runs day-to-day work and calls the shots in the field.",
+/** Top: 2 bosses — عبسي + أنس */
+export const BOSSES: MemberPerson[] = [
+  {
+    name: "عبسي",
+    role: "BOSS",
+    tag: "#001",
+    bio: {
+      ar: "بوس العصابة — صاحب القرار وهيبة شوارع لوس سانتوس.",
+      en: "Gang boss — the call and the presence of Los Santos streets.",
+    },
+    image: "/members/anas.jpg",
   },
-  image: "/members/ghost.jpg",
-};
-
-export const COBOSS = {
-  name: "Pablo",
-  role: "CO-BOSS",
-  tag: "#002",
-  bio: {
-    ar: "اليد اليمنى للبوس، مسؤول العمليات والتنظيم.",
-    en: "The boss's right hand — ops and organization.",
+  {
+    name: "أنس",
+    role: "BOSS",
+    tag: "#002",
+    bio: {
+      ar: "بوس العصابة — يدير الشغل اليومي ويوزع الأوامر في الميدان.",
+      en: "Gang boss — runs day-to-day work and calls the shots in the field.",
+    },
+    image: "/members/ghost.jpg",
   },
-  image: "/members/pablo.jpg",
-};
+];
 
-export const MEMBERS = [
-  { name: "صلاحات", role: "Member", image: "/members/viper.jpg" },
-  { name: "Ghost", role: "Shooter", image: "/members/ghost.jpg" },
-  { name: "Nero", role: "Hacker", image: "/members/nero.jpg" },
-  { name: "Saqr", role: "Shooter", image: "/members/saqr.jpg" },
-  { name: "Leo", role: "Negotiator", image: "/members/leo.jpg" },
-  { name: "Shadow", role: "Sniper", image: "/members/shadow.jpg" },
-  { name: "Rami", role: "Driver", image: "/members/rami.jpg" },
-  { name: "Kaiser", role: "Enforcer", image: "/members/kaiser.jpg" },
+/** 4 co-bosses */
+export const CO_BOSSES: MemberPerson[] = [
+  {
+    name: "Pablo",
+    role: "CO-BOSS",
+    tag: "#003",
+    bio: {
+      ar: "كو بوس — مسؤول العمليات والتنظيم.",
+      en: "Co-boss — ops and organization.",
+    },
+    image: "/members/pablo.jpg",
+  },
+  {
+    name: "صلاحات",
+    role: "CO-BOSS",
+    tag: "#004",
+    bio: {
+      ar: "كو بوس — يد قوية في الميدان.",
+      en: "Co-boss — heavy hand in the field.",
+    },
+    image: "/members/viper.jpg",
+  },
+  {
+    name: "الشيمي",
+    role: "CO-BOSS",
+    tag: "#005",
+    bio: {
+      ar: "كو بوس — حضور وصوت العيلة.",
+      en: "Co-boss — presence and voice of the family.",
+    },
+    image: "/members/saqr.jpg",
+  },
+  {
+    name: "Nero",
+    role: "CO-BOSS",
+    tag: "#006",
+    bio: {
+      ar: "كو بوس — تنسيق وخطط.",
+      en: "Co-boss — coordination and plans.",
+    },
+    image: "/members/nero.jpg",
+  },
+];
+
+/** 3 leaders */
+export const LEADERS: MemberPerson[] = [
+  { name: "Leo", role: "LEADER", tag: "#007", image: "/members/leo.jpg" },
+  { name: "Shadow", role: "LEADER", tag: "#008", image: "/members/shadow.jpg" },
+  { name: "Kaiser", role: "LEADER", tag: "#009", image: "/members/kaiser.jpg" },
+];
+
+/** Regular members */
+export const MEMBERS: MemberPerson[] = [
+  { name: "Ghost", role: "Member", image: "/members/ghost.jpg" },
+  { name: "Rami", role: "Member", image: "/members/rami.jpg" },
+  { name: "Saqr", role: "Member", image: "/members/saqr.jpg" },
 ];
 
 export const STREAMERS = [

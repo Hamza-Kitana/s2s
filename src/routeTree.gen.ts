@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as ApplyRouteImport } from './routes/apply'
+import { Route as GalleryRouteImport } from './routes/gallery'
 import { Route as MembersRouteImport } from './routes/members'
 import { Route as RulesRouteImport } from './routes/rules'
 import { Route as StreamersRouteImport } from './routes/streamers'
@@ -24,6 +25,11 @@ const IndexRoute = IndexRouteImport.update({
 const ApplyRoute = ApplyRouteImport.update({
   id: '/apply',
   path: '/apply',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GalleryRoute = GalleryRouteImport.update({
+  id: '/gallery',
+  path: '/gallery',
   getParentRoute: () => rootRouteImport,
 } as any)
 const MembersRoute = MembersRouteImport.update({
@@ -50,6 +56,7 @@ const VideosRoute = VideosRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/apply': typeof ApplyRoute
+  '/gallery': typeof GalleryRoute
   '/members': typeof MembersRoute
   '/rules': typeof RulesRoute
   '/streamers': typeof StreamersRoute
@@ -58,6 +65,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/apply': typeof ApplyRoute
+  '/gallery': typeof GalleryRoute
   '/members': typeof MembersRoute
   '/rules': typeof RulesRoute
   '/streamers': typeof StreamersRoute
@@ -67,6 +75,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/apply': typeof ApplyRoute
+  '/gallery': typeof GalleryRoute
   '/members': typeof MembersRoute
   '/rules': typeof RulesRoute
   '/streamers': typeof StreamersRoute
@@ -74,13 +83,28 @@ export interface FileRoutesById {
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/apply' | '/members' | '/rules' | '/streamers' | '/videos'
+  fullPaths:
+    | '/'
+    | '/apply'
+    | '/gallery'
+    | '/members'
+    | '/rules'
+    | '/streamers'
+    | '/videos'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/apply' | '/members' | '/rules' | '/streamers' | '/videos'
+  to:
+    | '/'
+    | '/apply'
+    | '/gallery'
+    | '/members'
+    | '/rules'
+    | '/streamers'
+    | '/videos'
   id:
     | '__root__'
     | '/'
     | '/apply'
+    | '/gallery'
     | '/members'
     | '/rules'
     | '/streamers'
@@ -90,6 +114,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   ApplyRoute: typeof ApplyRoute
+  GalleryRoute: typeof GalleryRoute
   MembersRoute: typeof MembersRoute
   RulesRoute: typeof RulesRoute
   StreamersRoute: typeof StreamersRoute
@@ -110,6 +135,13 @@ declare module '@tanstack/react-router' {
       path: '/apply'
       fullPath: '/apply'
       preLoaderRoute: typeof ApplyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/gallery': {
+      id: '/gallery'
+      path: '/gallery'
+      fullPath: '/gallery'
+      preLoaderRoute: typeof GalleryRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/members': {
@@ -146,6 +178,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   ApplyRoute: ApplyRoute,
+  GalleryRoute: GalleryRoute,
   MembersRoute: MembersRoute,
   RulesRoute: RulesRoute,
   StreamersRoute: StreamersRoute,

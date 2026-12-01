@@ -3,6 +3,7 @@ export type Lang = "ar" | "en";
 const ar = {
   nav_home: "الرئيسية",
   nav_members: "الأعضاء",
+  nav_gallery: "المعرض",
   nav_videos: "الفيديوهات",
   nav_streamers: "الستريمرز",
   nav_rules: "القوانين",
@@ -19,12 +20,18 @@ const ar = {
   loader_text: "جاري تحميل عالم العصابة...",
 
   members_title: "الأعضاء",
-  members_sub: "الهرم واضح: الكنج، القيادة، بعدين العيلة",
-  members_king_ar: "الكنج",
-  members_leadership: "البوس والكو بوس",
-  members_boss: "البوس",
-  members_coboss: "الكو بوس",
+  members_sub: "الهرم واضح: البوس، الكو بوس، الليدر، بعدين العيلة",
+  members_bosses: "البوس",
+  members_cobosses: "الكو بوس",
+  members_leaders: "الليدر",
   members_section: "الأعضاء",
+
+  gallery_title: "المعرض",
+  gallery_sub: "لقطات من العيلة وشوارع لوس سانتوس",
+  gallery_open: "فتح الصورة",
+  gallery_close: "إغلاق",
+  gallery_prev: "السابق",
+  gallery_next: "التالي",
 
   videos_title: "الفيديوهات",
   videos_sub: "أقوى اللقطات والعمليات من شوارع لوس سانتوس",
@@ -69,6 +76,7 @@ const ar = {
 const en: { [K in keyof typeof ar]: string } = {
   nav_home: "Home",
   nav_members: "Members",
+  nav_gallery: "Gallery",
   nav_videos: "Videos",
   nav_streamers: "Streamers",
   nav_rules: "Rules",
@@ -85,12 +93,18 @@ const en: { [K in keyof typeof ar]: string } = {
   loader_text: "Loading the gang world...",
 
   members_title: "Members",
-  members_sub: "Clear pyramid: the King, leadership, then the family",
-  members_king_ar: "The King",
-  members_leadership: "Boss & Co-Boss",
-  members_boss: "Boss",
-  members_coboss: "Co-Boss",
+  members_sub: "Clear pyramid: Bosses, Co-Bosses, Leaders, then the family",
+  members_bosses: "Bosses",
+  members_cobosses: "Co-Bosses",
+  members_leaders: "Leaders",
   members_section: "Members",
+
+  gallery_title: "Gallery",
+  gallery_sub: "Stills from the family and the streets of Los Santos",
+  gallery_open: "Open image",
+  gallery_close: "Close",
+  gallery_prev: "Previous",
+  gallery_next: "Next",
 
   videos_title: "Videos",
   videos_sub: "Best clips and ops from the streets of Los Santos",
@@ -136,6 +150,7 @@ export type MessageKey = keyof typeof ar;
 export const NAV_I18N = [
   { to: "/", key: "nav_home" as const },
   { to: "/members", key: "nav_members" as const },
+  { to: "/gallery", key: "nav_gallery" as const },
   { to: "/videos", key: "nav_videos" as const },
   { to: "/streamers", key: "nav_streamers" as const },
   { to: "/rules", key: "nav_rules" as const },
