@@ -89,9 +89,9 @@ function Index() {
         initial={{ opacity: 0, x: 40 }}
         animate={show ? { opacity: 1, x: 0 } : { opacity: 0, x: 40 }}
         transition={{ delay: 0.6, duration: 0.5 }}
-        className="absolute bottom-6 right-6 z-10 flex items-center gap-3 rounded-3xl border border-white/15 bg-black/35 p-3 backdrop-blur-md"
+        className="absolute bottom-6 right-6 z-10 flex items-center gap-3 rounded-3xl border border-white/15 bg-black/35 p-3 pe-4 backdrop-blur-md"
       >
-        <JusticeLogo className="h-10 w-10 text-white" />
+        <JusticeLogo className="h-12 w-12 drop-shadow-[0_0_18px_rgba(56,180,255,0.35)]" />
         <div className="text-right">
           <p className="text-[10px] text-white/55">السيرفر</p>
           <p className="font-display text-xl tracking-wider text-white">JUSTICE</p>
