@@ -110,13 +110,13 @@ function Members() {
         <div className="mx-auto mb-1.5 h-1.5 w-1.5 rounded-full bg-foreground/50" />
       </section>
 
-      {/* MEMBERS — denser compact grid */}
-      <section className="mx-auto mt-2 max-w-5xl">
+      {/* MEMBERS — full width right to left */}
+      <section className="mt-2 w-full">
         <div className="mb-3.5 flex items-center justify-center gap-2">
           <p className="font-display text-lg tracking-[0.3em] text-foreground">MEMBERS</p>
           <span className="text-[10px] tracking-[0.3em] text-muted-foreground">الأعضاء</span>
         </div>
-        <div className="grid grid-cols-3 gap-2.5 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-6 lg:gap-3">
+        <div className="grid w-full grid-cols-3 gap-2.5 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-6 xl:grid-cols-8 lg:gap-3">
           {MEMBERS.map((m, i) => (
             <motion.article
               key={m.name}
