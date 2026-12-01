@@ -18,6 +18,7 @@ import { PageTransition } from "../components/s2s/Transition";
 import { BootProvider } from "../components/s2s/boot";
 import { SiteBackground } from "../components/s2s/SiteBackground";
 import { SiteMusic } from "../components/s2s/SiteMusic";
+import { SiteMediaProvider } from "../components/s2s/site-media";
 
 function NotFoundComponent() {
   return (
@@ -121,16 +122,18 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       <BootProvider>
-        <SiteBackground />
-        <ClientOnly>
-          <SiteMusic />
-        </ClientOnly>
-        <Loader />
-        <Nav />
-        <PageTransition />
-        <div className="relative z-10">
-          <Outlet />
-        </div>
+        <SiteMediaProvider>
+          <SiteBackground />
+          <ClientOnly>
+            <SiteMusic />
+          </ClientOnly>
+          <Loader />
+          <Nav />
+          <PageTransition />
+          <div className="relative z-10">
+            <Outlet />
+          </div>
+        </SiteMediaProvider>
       </BootProvider>
     </QueryClientProvider>
   );

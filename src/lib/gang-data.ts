@@ -1,10 +1,7 @@
 export const DISCORD_URL = "https://discord.com/invite/mpcKwQgdx";
 
-/** Muted looping YouTube background on the home page (GTA V official trailer). */
-export const HOME_BG_VIDEO_ID = "QkkoHAzjnUs";
-
-/** Looping site soundtrack (YouTube). */
-export const SITE_MUSIC_ID = "vSzaPyaV6l4";
+/** Muted looping site background (S2S clip from Anas). */
+export const HOME_BG_VIDEO = "/bg-s2s.mp4";
 
 
 export const NAV = [

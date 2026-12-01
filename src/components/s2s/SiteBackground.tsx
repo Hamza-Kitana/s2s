@@ -1,7 +1,7 @@
 import { ClientOnly, useRouterState } from "@tanstack/react-router";
-import { YoutubeBg } from "./YoutubeBg";
+import { VideoBg } from "./VideoBg";
 
-/** Fixed YouTube background shared across the whole site. */
+/** Fixed video background shared across the whole site. */
 export function SiteBackground() {
   const path = useRouterState({ select: (s) => s.location.pathname });
   const onHome = path === "/";
@@ -10,7 +10,7 @@ export function SiteBackground() {
     <div className="pointer-events-none fixed inset-0 z-0 overflow-hidden" aria-hidden="true">
       <div className="city-bg absolute inset-0" />
       <ClientOnly>
-        <YoutubeBg />
+        <VideoBg />
       </ClientOnly>
       <div
         className={
