@@ -26,7 +26,10 @@ export const KING = {
   name: "عبسي",
   role: "THE KING",
   tag: "#000",
-  bio: "الكنج — صاحب الكلمة الأخيرة وهيبة شوارع لوس سانتوس.",
+  bio: {
+    ar: "الكنج — صاحب الكلمة الأخيرة وهيبة شوارع لوس سانتوس.",
+    en: "The King — final word and the presence of Los Santos streets.",
+  },
   image: "/members/anas.jpg",
 };
 
@@ -34,7 +37,10 @@ export const BOSS = {
   name: "Anas",
   role: "BOSS",
   tag: "#001",
-  bio: "بوس العصابة، يدير الشغل اليومي ويوزع الأوامر في الميدان.",
+  bio: {
+    ar: "بوس العصابة، يدير الشغل اليومي ويوزع الأوامر في الميدان.",
+    en: "Gang boss — runs day-to-day work and calls the shots in the field.",
+  },
   image: "/members/ghost.jpg",
 };
 
@@ -42,7 +48,10 @@ export const COBOSS = {
   name: "Pablo",
   role: "CO-BOSS",
   tag: "#002",
-  bio: "اليد اليمنى للبوس، مسؤول العمليات والتنظيم.",
+  bio: {
+    ar: "اليد اليمنى للبوس، مسؤول العمليات والتنظيم.",
+    en: "The boss's right hand — ops and organization.",
+  },
   image: "/members/pablo.jpg",
 };
 
@@ -113,76 +122,178 @@ export const STREAMERS = [
 ];
 
 export const VIDEOS = [
-  { title: "أكبر عملية سطو على البنك المركزي", time: "12:40", id: "Ks-_Mh1QhMc" },
-  { title: "مطاردة الشرطة في وسط لوس سانتوس", time: "08:15", id: "QkkoHAzjnUs" },
-  { title: "اجتماع العصابة السري", time: "05:02", id: "hvL1339luv0" },
-  { title: "حرب الأحياء — الجزء الأول", time: "15:30", id: "d9MyW72ELq0" },
+  {
+    title: { ar: "أكبر عملية سطو على البنك المركزي", en: "Biggest heist on the central bank" },
+    time: "12:40",
+    id: "Ks-_Mh1QhMc",
+  },
+  {
+    title: { ar: "مطاردة الشرطة في وسط لوس سانتوس", en: "Police chase through downtown Los Santos" },
+    time: "08:15",
+    id: "QkkoHAzjnUs",
+  },
+  {
+    title: { ar: "اجتماع العصابة السري", en: "Secret gang meeting" },
+    time: "05:02",
+    id: "hvL1339luv0",
+  },
+  {
+    title: { ar: "حرب الأحياء — الجزء الأول", en: "Hood war — part one" },
+    time: "15:30",
+    id: "d9MyW72ELq0",
+  },
 ];
 
 export const RULES = [
   {
-    id: "respect",
-    t: "احترام الكنج والعيلة",
-    d: "كلمة عبسي والقيادة فوق الكل. ممنوع الاستهزاء أو رفع الصوت أو خلق فتنة بين الأعضاء. الاحترام أساس البقاء في S2S.",
-    section: "العيلة",
+    id: "1",
+    t: {
+      ar: "احترام الجميع",
+      en: "Always be respectful",
+    },
+    d: {
+      ar: "يرجى احترام الجميع، أعطِ الاحترام الذي تريد أن يُمنح لك.",
+      en: "Always be respectful and courteous. Give the respect you want to receive.",
+    },
     image: "/rules/respect.jpg",
   },
   {
-    id: "loyalty",
-    t: "الولاء للعيلة فقط",
-    d: "ما في انتماء ثاني وأنت داخل S2S. ممنوع التعاون مع عصابات ثانية ضدنا، وممنوع بيع العيلة بأي شكل.",
-    section: "العيلة",
+    id: "2",
+    t: {
+      ar: "منع التجارة والإعلان والانتحال",
+      en: "No trading, ads, or impersonation",
+    },
+    d: {
+      ar: "يمنع النشر والتجارة والإعلان والانتحال في السيرفر أو في الخاص للأعضاء منعاً نهائياً.",
+      en: "Any type of trading/transactions/ads/impersonation are prohibited in the server.",
+    },
     image: "/rules/secret.jpg",
   },
   {
-    id: "server",
-    t: "قوانين Justice أولاً",
-    d: "سيرفر Justice فوق كل شيء. أي مخالفة لقوانين السيرفر تُحاسب عليها العصابة كمان، وقد توصل للطرد الفوري.",
-    section: "السيرفر",
+    id: "3",
+    t: {
+      ar: "منع العنصرية والتهديد",
+      en: "No hate or threats",
+    },
+    d: {
+      ar: "تُمنع العنصرية بجميع أنواعها بناءً على سمات مثل العرق أو الأصل القومي أو الجنس أو الانتماء الديني.",
+      en: "It's unacceptable to attack a person or a community based on attributes such as their race, ethnicity, national origin, sex, gender, religious affiliation, or disabilities. Do not make threats of violence.",
+    },
     image: "/rules/server.jpg",
   },
   {
-    id: "secret",
-    t: "السرية شغل مقدس",
-    d: "أماكن التخزين، الخطط، الأسماء الحقيقية، ورومات الديسكورد الداخلية… كلها سر. التسريب = خيانة.",
-    section: "العيلة",
-    image: "/rules/attend.jpg",
-  },
-  {
-    id: "rdm",
-    t: "ممنوع العشوائية",
-    d: "لا RDM ولا VDM. أي إطلاق نار أو دهس لازم يكون له سبب رول بلاي واضح ومبرّر داخل القصة.",
-    section: "اللعب",
-    image: "/rules/rdm.jpg",
-  },
-  {
-    id: "meta",
-    t: "الرول بلاي النظيف",
-    d: "ممنوع Meta Gaming وPower Gaming. لا تستخدم معلومات من الديسكورد أو برا اللعبة داخل السيناريو، ولا تفرض أفعالك على غيرك.",
-    section: "اللعب",
-    image: "/rules/meta.jpg",
-  },
-  {
-    id: "uniform",
-    t: "الأبيض هويتنا",
-    d: "في الاجتماعات والعمليات الكبيرة الزي الأبيض أو لبس العصابة الرسمي إجباري. المظهر جزء من هيبة S2S.",
-    section: "الهوية",
+    id: "4",
+    t: {
+      ar: "أسماء وصور مناسبة",
+      en: "Appropriate names & avatars",
+    },
+    d: {
+      ar: "يمنع استخدام أسماء غير مناسبة أو صور غير مناسبة، وقد تتعرض للحظر النهائي أو الطرد من السيرفر.",
+      en: "Any members with inappropriate names or avatars will be kicked or banned from the server.",
+    },
     image: "/rules/uniform.jpg",
   },
   {
-    id: "ops",
-    t: "الانضباط بالعمليات",
-    d: "في العمليات تسمع أوامر القائد الميداني بدون نقاش فوضوي. التأخير، التخريب، أو الخروج عن الخطة ينحسب عليك.",
-    section: "اللعب",
+    id: "5",
+    t: {
+      ar: "منع المحتوى الإباحي",
+      en: "No NSFW content",
+    },
+    d: {
+      ar: "يمنع نشر المحتوى غير الأخلاقي والإباحي في السيرفر، وعقوبته الباند النهائي.",
+      en: "This server does not have an NSFW channel, meaning NSFW is not allowed in this server.",
+    },
+    image: "/rules/meta.jpg",
+  },
+  {
+    id: "6",
+    t: {
+      ar: "منع السياسة والدين",
+      en: "No politics or religion",
+    },
+    d: {
+      ar: "يمنع منعاً باتاً التحدث بالمواضيع السياسية أو الدينية.",
+      en: "No political or religious discussions.",
+    },
+    image: "/rules/attend.jpg",
+  },
+  {
+    id: "7",
+    t: {
+      ar: "منع المواعدة",
+      en: "No dating",
+    },
+    d: {
+      ar: "المواعدة أو البحث عن علاقات الحب في الخادم غير مسموح به نهائياً.",
+      en: "Dating or looking for relationships is not allowed on this server.",
+    },
+    image: "/rules/rdm.jpg",
+  },
+  {
+    id: "8",
+    t: {
+      ar: "العربية والإنجليزية فقط",
+      en: "Arabic & English only",
+    },
+    d: {
+      ar: "اللغتان الوحيدتان في السيرفر هما العربية أو الإنجليزية، نرجو الالتزام بذلك.",
+      en: "The only supported languages in the server are English and Arabic — please don't use any other languages.",
+    },
     image: "/rules/respect.jpg",
+  },
+  {
+    id: "9",
+    t: {
+      ar: "منع طلب الرتب",
+      en: "Don't ask for roles",
+    },
+    d: {
+      ar: "يمنع طلب الرتب الإدارية أو الرتب الشرفية منعاً باتاً، وقد يضعك طلبك في القائمة السوداء للإدارة.",
+      en: "Asking the server management for roles is just plainly annoying, so please just don't do it.",
+    },
+    image: "/rules/server.jpg",
+  },
+  {
+    id: "10",
+    t: {
+      ar: "منع القذف والسب",
+      en: "No excessive swearing",
+    },
+    d: {
+      ar: "يمنع القذف والسب بجميع أنواعه، كما يمنع استخدام ألفاظ غير مناسبة للفئة العمرية دون سن الـ 13.",
+      en: "Do not excessively swear or use non-PG-13 words.",
+    },
+    image: "/rules/secret.jpg",
   },
 ];
 
-export const RULE_SECTIONS = ["العيلة", "السيرفر", "اللعب", "الهوية"] as const;
-
 export const APPLY_STEPS = [
-  { t: "ادخل الديسكورد", d: "انضم لسيرفر الديسكورد الرسمي لعصابة S2S." },
-  { t: "روح لروم التقديم", d: "افتح روم #التقديم واقرأ الشروط كاملة." },
-  { t: "عبّي النموذج", d: "اكتب اسمك بالسيرفر، عمرك، خبرتك بالرول بلاي، وليش بدك تنضم." },
-  { t: "المقابلة", d: "إذا انقبل طلبك بتنعمل معك مقابلة صوتية مع البوس أو الكو بوس." },
+  {
+    t: { ar: "ادخل الديسكورد", en: "Join Discord" },
+    d: {
+      ar: "انضم لسيرفر الديسكورد الرسمي لعصابة S2S.",
+      en: "Join the official S2S Discord server.",
+    },
+  },
+  {
+    t: { ar: "روح لروم التقديم", en: "Go to applications" },
+    d: {
+      ar: "افتح روم #التقديم واقرأ الشروط كاملة.",
+      en: "Open the #apply channel and read the full requirements.",
+    },
+  },
+  {
+    t: { ar: "عبّي النموذج", en: "Fill the form" },
+    d: {
+      ar: "اكتب اسمك بالسيرفر، عمرك، خبرتك بالرول بلاي، وليش بدك تنضم.",
+      en: "Write your server name, age, RP experience, and why you want to join.",
+    },
+  },
+  {
+    t: { ar: "المقابلة", en: "Interview" },
+    d: {
+      ar: "إذا انقبل طلبك بتنعمل معك مقابلة صوتية مع البوس أو الكو بوس.",
+      en: "If accepted, you'll get a voice interview with the boss or co-boss.",
+    },
+  },
 ];

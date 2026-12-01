@@ -4,6 +4,7 @@ import { Crown, Shield, Star } from "lucide-react";
 import { KING, BOSS, COBOSS, MEMBERS } from "@/lib/gang-data";
 import { Page, meta } from "@/components/s2s/Page";
 import { PageHeader } from "@/components/s2s/Nav";
+import { pickLocale, useI18n } from "@/lib/i18n";
 
 export const Route = createFileRoute("/members")({
   head: () => meta("الأعضاء — S2S", "الكنج والبوس والكو بوس وأعضاء عصابة S2S."),
@@ -11,9 +12,11 @@ export const Route = createFileRoute("/members")({
 });
 
 function Members() {
+  const { t, lang } = useI18n();
+
   return (
     <Page wide>
-      <PageHeader kicker="THE FAMILY" title="الأعضاء" sub="الهرم واضح: الكنج، القيادة، بعدين العيلة" />
+      <PageHeader kicker="THE FAMILY" title={t("members_title")} sub={t("members_sub")} />
 
       {/* THE KING — compact center */}
       <section className="mx-auto flex max-w-[13.5rem] flex-col items-center sm:max-w-[15rem]">
@@ -25,7 +28,7 @@ function Members() {
         >
           <Crown className="h-3.5 w-3.5 text-foreground" />
           <p className="font-display text-lg tracking-[0.35em] text-foreground">THE KING</p>
-          <span className="text-[10px] tracking-[0.3em] text-muted-foreground">الكنج</span>
+          <span className="text-[10px] tracking-[0.3em] text-muted-foreground">{t("members_king_ar")}</span>
         </motion.div>
 
         <motion.article
@@ -54,7 +57,9 @@ function Members() {
             <div className="absolute inset-x-0 bottom-0 p-3 text-center">
               <p className="text-[9px] tracking-[0.4em] text-white/65">{KING.role}</p>
               <h3 className="mt-0.5 font-display text-3xl tracking-wide text-white">{KING.name}</h3>
-              <p className="mx-auto mt-1 line-clamp-2 text-[11px] leading-snug text-white/70">{KING.bio}</p>
+              <p className="mx-auto mt-1 line-clamp-2 text-[11px] leading-snug text-white/70">
+                {pickLocale(KING.bio, lang)}
+              </p>
             </div>
           </div>
         </motion.article>
@@ -67,13 +72,13 @@ function Members() {
       <section className="relative mx-auto mt-1 max-w-xl">
         <div className="mb-3.5 flex items-center justify-center gap-2">
           <p className="font-display text-lg tracking-[0.3em] text-foreground">LEADERSHIP</p>
-          <span className="text-[10px] tracking-[0.3em] text-muted-foreground">البوس والكو بوس</span>
+          <span className="text-[10px] tracking-[0.3em] text-muted-foreground">{t("members_leadership")}</span>
         </div>
 
         <div className="grid grid-cols-2 gap-3">
           {[
-            { p: BOSS, icon: <Star className="h-3 w-3" />, label: "البوس" },
-            { p: COBOSS, icon: <Shield className="h-3 w-3" />, label: "الكو بوس" },
+            { p: BOSS, icon: <Star className="h-3 w-3" />, label: t("members_boss") },
+            { p: COBOSS, icon: <Shield className="h-3 w-3" />, label: t("members_coboss") },
           ].map((item, i) => (
             <motion.article
               key={item.p.name}
@@ -99,7 +104,9 @@ function Members() {
                 <div className="absolute inset-x-0 bottom-0 p-3">
                   <p className="text-[9px] tracking-[0.35em] text-white/65">{item.p.role}</p>
                   <h3 className="font-display text-2xl tracking-wide text-white sm:text-3xl">{item.p.name}</h3>
-                  <p className="mt-0.5 line-clamp-2 text-[11px] leading-snug text-white/70">{item.p.bio}</p>
+                  <p className="mt-0.5 line-clamp-2 text-[11px] leading-snug text-white/70">
+                    {pickLocale(item.p.bio, lang)}
+                  </p>
                 </div>
               </div>
             </motion.article>
@@ -114,7 +121,7 @@ function Members() {
       <section className="mt-2 w-full">
         <div className="mb-3.5 flex items-center justify-center gap-2">
           <p className="font-display text-lg tracking-[0.3em] text-foreground">MEMBERS</p>
-          <span className="text-[10px] tracking-[0.3em] text-muted-foreground">الأعضاء</span>
+          <span className="text-[10px] tracking-[0.3em] text-muted-foreground">{t("members_section")}</span>
         </div>
         <div className="grid w-full grid-cols-3 gap-2.5 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-6 xl:grid-cols-8 lg:gap-3">
           {MEMBERS.map((m, i) => (

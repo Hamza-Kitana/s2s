@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { motion } from "framer-motion";
 import { JusticeLogo, S2SMark } from "@/components/s2s/Logos";
 import { useBoot } from "@/components/s2s/boot";
+import { useI18n } from "@/lib/i18n";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -19,6 +20,7 @@ export const Route = createFileRoute("/")({
 
 function Index() {
   const { booting } = useBoot();
+  const { t } = useI18n();
   const show = !booting;
 
   return (
@@ -61,7 +63,7 @@ function Index() {
           transition={{ delay: 0.4, duration: 0.5 }}
           className="mt-5 max-w-sm text-base text-white/75 md:mt-6 md:text-lg"
         >
-          الشارع إلنا… والأبيض هويتنا
+          {t("home_tagline")}
         </motion.p>
 
         <motion.div
@@ -74,13 +76,13 @@ function Index() {
             to="/apply"
             className="rounded-2xl bg-white px-7 py-3 font-bold text-background transition hover:shadow-glow"
           >
-            الانضمام
+            {t("home_join")}
           </Link>
           <Link
             to="/members"
             className="rounded-2xl border border-white/70 px-7 py-3 text-white transition hover:bg-white/10"
           >
-            الأعضاء
+            {t("home_members")}
           </Link>
         </motion.div>
       </div>
@@ -89,11 +91,11 @@ function Index() {
         initial={{ opacity: 0, x: 40 }}
         animate={show ? { opacity: 1, x: 0 } : { opacity: 0, x: 40 }}
         transition={{ delay: 0.6, duration: 0.5 }}
-        className="absolute bottom-6 right-6 z-10 flex items-center gap-3 rounded-3xl border border-white/15 bg-black/35 p-3 pe-4 backdrop-blur-md"
+        className="absolute bottom-6 end-6 z-10 flex items-center gap-3 rounded-3xl border border-white/15 bg-black/35 p-3 pe-4 backdrop-blur-md"
       >
         <JusticeLogo className="h-12 w-12 drop-shadow-[0_0_18px_rgba(56,180,255,0.35)]" />
-        <div className="text-right">
-          <p className="text-[10px] text-white/55">السيرفر</p>
+        <div className="text-end">
+          <p className="text-[10px] text-white/55">{t("home_server")}</p>
           <p className="font-display text-xl tracking-wider text-white">JUSTICE</p>
           <p className="flex items-center gap-2 text-[10px] text-white/55">
             <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-online" /> FiveM · Online

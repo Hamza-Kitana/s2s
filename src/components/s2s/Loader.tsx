@@ -1,10 +1,12 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { useEffect, useState } from "react";
+import { useI18n } from "@/lib/i18n";
 import { S2SMark } from "./Logos";
 import { useBoot } from "./boot";
 
 export function Loader() {
   const { finishBoot } = useBoot();
+  const { t } = useI18n();
   const [p, setP] = useState(0);
   const [done, setDone] = useState(false);
 
@@ -74,7 +76,7 @@ export function Loader() {
               <p className="mt-3 font-display text-2xl text-foreground tabular-nums">
                 {Math.floor(p)}%
               </p>
-              <p className="mt-1 text-sm text-muted-foreground">جاري تحميل عالم العصابة...</p>
+              <p className="mt-1 text-sm text-muted-foreground">{t("loader_text")}</p>
             </div>
           </div>
         </motion.div>

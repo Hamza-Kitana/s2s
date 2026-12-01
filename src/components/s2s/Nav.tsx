@@ -1,13 +1,16 @@
 import { Link, useRouterState } from "@tanstack/react-router";
 import { useState } from "react";
-import { Menu, X } from "lucide-react";
-import { NAV, DISCORD_URL } from "@/lib/gang-data";
+import { Languages, Menu, X } from "lucide-react";
+import { DISCORD_URL } from "@/lib/gang-data";
+import { NAV_I18N } from "@/lib/messages";
+import { useI18n } from "@/lib/i18n";
 import { S2SMark } from "./Logos";
 
 export function Nav() {
   const [open, setOpen] = useState(false);
   const path = useRouterState({ select: (s) => s.location.pathname });
   const onHome = path === "/";
+  const { t, lang, toggleLang } = useI18n();
 
   return (
     <header
@@ -23,7 +26,7 @@ export function Nav() {
           <span className="font-display text-2xl tracking-widest">S2S</span>
         </Link>
         <nav className="hidden items-center justify-center gap-1 md:flex">
-          {NAV.map((n) => (
+          {NAV_I18N.map((n) => (
             <Link
               key={n.to}
               to={n.to}
@@ -31,11 +34,21 @@ export function Nav() {
               className="nav-link rounded-2xl px-3 py-2 text-sm text-muted-foreground transition-colors hover:text-foreground"
               activeProps={{ className: "text-foreground nav-active" }}
             >
-              {n.label}
+              {t(n.key)}
             </Link>
           ))}
         </nav>
         <div className="flex items-center justify-self-end gap-2">
+          <button
+            type="button"
+            onClick={toggleLang}
+            className="inline-flex items-center gap-1.5 rounded-2xl border border-white/20 bg-white/5 px-3 py-2 text-xs font-bold tracking-wider text-foreground transition hover:bg-white/10"
+            aria-label={t("lang_switch")}
+            title={t("lang_switch")}
+          >
+            <Languages className="h-4 w-4" />
+            <span>{t("lang_switch_short")}</span>
+          </button>
           <a
             href={DISCORD_URL}
             target="_blank"
@@ -47,7 +60,7 @@ export function Nav() {
           <button
             className="rounded-2xl p-2 text-foreground md:hidden"
             onClick={() => setOpen(!open)}
-            aria-label="القائمة"
+            aria-label={t("nav_menu")}
           >
             {open ? <X /> : <Menu />}
           </button>
@@ -61,16 +74,27 @@ export function Nav() {
               : "flex flex-col border-t border-border/30 bg-background/90 p-4 backdrop-blur-xl md:hidden"
           }
         >
-          {NAV.map((n) => (
+          {NAV_I18N.map((n) => (
             <Link
               key={n.to}
               to={n.to}
               onClick={() => setOpen(false)}
               className="rounded-2xl px-3 py-2 text-foreground"
             >
-              {n.label}
+              {t(n.key)}
             </Link>
           ))}
+          <button
+            type="button"
+            onClick={() => {
+              toggleLang();
+              setOpen(false);
+            }}
+            className="mt-2 flex items-center gap-2 rounded-2xl px-3 py-2 text-start text-foreground"
+          >
+            <Languages className="h-4 w-4" />
+            {lang === "ar" ? "English" : "العربية"}
+          </button>
         </nav>
       )}
     </header>

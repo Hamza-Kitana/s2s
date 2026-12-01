@@ -19,20 +19,22 @@ import { BootProvider } from "../components/s2s/boot";
 import { SiteBackground } from "../components/s2s/SiteBackground";
 import { SiteMusic } from "../components/s2s/SiteMusic";
 import { SiteMediaProvider } from "../components/s2s/site-media";
+import { I18nProvider, useI18n } from "../lib/i18n";
 
 function NotFoundComponent() {
+  const { t } = useI18n();
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
       <div className="max-w-md text-center">
         <h1 className="font-display text-7xl text-foreground">404</h1>
-        <h2 className="mt-4 text-xl font-semibold text-foreground">الصفحة غير موجودة</h2>
-        <p className="mt-2 text-sm text-muted-foreground">الرابط غلط أو الصفحة انمسحت.</p>
+        <h2 className="mt-4 text-xl font-semibold text-foreground">{t("not_found_title")}</h2>
+        <p className="mt-2 text-sm text-muted-foreground">{t("not_found_desc")}</p>
         <div className="mt-6">
           <Link
             to="/"
             className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
           >
-            الرجوع للرئيسية
+            {t("not_found_home")}
           </Link>
         </div>
       </div>
@@ -43,14 +45,13 @@ function NotFoundComponent() {
 function ErrorComponent({ error, reset }: ErrorComponentProps) {
   console.error(error);
   const router = useRouter();
+  const { t } = useI18n();
 
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
       <div className="max-w-md text-center">
-        <h1 className="text-xl font-semibold tracking-tight text-foreground">الصفحة ما تحملت</h1>
-        <p className="mt-2 text-sm text-muted-foreground">
-          صار خطأ من طرفنا. جرّب تحديث الصفحة أو ارجع للرئيسية.
-        </p>
+        <h1 className="text-xl font-semibold tracking-tight text-foreground">{t("error_title")}</h1>
+        <p className="mt-2 text-sm text-muted-foreground">{t("error_desc")}</p>
         <div className="mt-6 flex flex-wrap justify-center gap-2">
           <button
             onClick={() => {
@@ -59,13 +60,13 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
             }}
             className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
           >
-            حاول مرة ثانية
+            {t("error_retry")}
           </button>
           <a
             href="/"
             className="inline-flex items-center justify-center rounded-md border border-input bg-background px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-accent"
           >
-            الرجوع للرئيسية
+            {t("not_found_home")}
           </a>
         </div>
       </div>
@@ -121,20 +122,22 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
-      <BootProvider>
-        <SiteMediaProvider>
-          <SiteBackground />
-          <ClientOnly>
-            <SiteMusic />
-          </ClientOnly>
-          <Loader />
-          <Nav />
-          <PageTransition />
-          <div className="relative z-10">
-            <Outlet />
-          </div>
-        </SiteMediaProvider>
-      </BootProvider>
+      <I18nProvider>
+        <BootProvider>
+          <SiteMediaProvider>
+            <SiteBackground />
+            <ClientOnly>
+              <SiteMusic />
+            </ClientOnly>
+            <Loader />
+            <Nav />
+            <PageTransition />
+            <div className="relative z-10">
+              <Outlet />
+            </div>
+          </SiteMediaProvider>
+        </BootProvider>
+      </I18nProvider>
     </QueryClientProvider>
   );
 }

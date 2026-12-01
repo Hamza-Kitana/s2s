@@ -3,6 +3,7 @@ import { motion } from "framer-motion";
 import { APPLY_STEPS, DISCORD_URL } from "@/lib/gang-data";
 import { Page, meta } from "@/components/s2s/Page";
 import { PageHeader } from "@/components/s2s/Nav";
+import { pickLocale, useI18n } from "@/lib/i18n";
 
 export const Route = createFileRoute("/apply")({
   head: () => meta("التقديم — S2S", "طريقة التقديم على عصابة S2S عبر الديسكورد."),
@@ -18,13 +19,11 @@ function DiscordMark({ className = "" }: { className?: string }) {
 }
 
 function Apply() {
+  const { t, lang } = useI18n();
+
   return (
     <Page wide>
-      <PageHeader
-        kicker="JOIN US"
-        title="التقديم"
-        sub="بدك تصير من العيلة؟ التقديم كله عبر الديسكورد"
-      />
+      <PageHeader kicker="JOIN US" title={t("apply_title")} sub={t("apply_sub")} />
 
       <motion.div
         initial={{ opacity: 0, scale: 0.92 }}
@@ -37,7 +36,7 @@ function Apply() {
           target="_blank"
           rel="noreferrer"
           className="group relative flex flex-col items-center"
-          aria-label="انضم لديسكورد S2S"
+          aria-label={t("apply_discord_aria")}
         >
           <span className="absolute inset-0 -m-10 rounded-full bg-[#5865F2]/15 blur-3xl transition group-hover:bg-[#5865F2]/30" />
           <span className="relative flex h-36 w-36 items-center justify-center rounded-[2rem] border border-white/15 bg-[#5865F2] text-white shadow-[0_0_60px_rgba(88,101,242,0.45)] transition duration-500 group-hover:scale-105 group-hover:shadow-[0_0_80px_rgba(88,101,242,0.65)] md:h-44 md:w-44">
@@ -46,7 +45,7 @@ function Apply() {
           <span className="relative mt-6 font-display text-4xl tracking-[0.2em] text-foreground md:text-5xl">
             DISCORD
           </span>
-          <span className="relative mt-2 text-sm text-muted-foreground">اضغط للانضمام وفتح التقديم</span>
+          <span className="relative mt-2 text-sm text-muted-foreground">{t("apply_click")}</span>
         </a>
 
         <a
@@ -55,14 +54,14 @@ function Apply() {
           rel="noreferrer"
           className="relative mt-8 inline-flex rounded-2xl bg-[#5865F2] px-8 py-3.5 text-base font-bold text-white transition hover:brightness-110 hover:shadow-[0_0_30px_rgba(88,101,242,0.5)]"
         >
-          قدّم الآن على الديسكورد
+          {t("apply_cta")}
         </a>
       </motion.div>
 
       <div className="mt-16 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-5">
         {APPLY_STEPS.map((s, i) => (
           <motion.article
-            key={s.t}
+            key={pickLocale(s.t, "en")}
             initial={{ opacity: 0, y: 28 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
@@ -75,8 +74,8 @@ function Apply() {
             <div className="mt-6 flex h-11 w-11 items-center justify-center rounded-2xl border border-foreground/30 bg-foreground text-background font-display text-xl">
               {i + 1}
             </div>
-            <h3 className="mt-5 text-xl font-bold text-foreground">{s.t}</h3>
-            <p className="mt-2 text-sm leading-7 text-muted-foreground">{s.d}</p>
+            <h3 className="mt-5 text-xl font-bold text-foreground">{pickLocale(s.t, lang)}</h3>
+            <p className="mt-2 text-sm leading-7 text-muted-foreground">{pickLocale(s.d, lang)}</p>
           </motion.article>
         ))}
       </div>

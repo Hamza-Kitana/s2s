@@ -6,6 +6,7 @@ import { fetchKickLiveMap } from "@/lib/kick-live";
 import { Page, meta } from "@/components/s2s/Page";
 import { PageHeader } from "@/components/s2s/Nav";
 import { StreamEmbed } from "@/components/s2s/StreamEmbed";
+import { useI18n } from "@/lib/i18n";
 
 export const Route = createFileRoute("/streamers")({
   head: () => meta("الستريمرز — S2S", "ستريمرز عصابة S2S على سيرفر Justice."),
@@ -15,10 +16,11 @@ export const Route = createFileRoute("/streamers")({
 
 function Streamers() {
   const { liveMap } = Route.useLoaderData();
+  const { t } = useI18n();
 
   return (
     <Page wide>
-      <PageHeader kicker="ON AIR" title="الستريمرز" sub="الحالة تتحدث تلقائيًا — LIVE أو OFFLINE" />
+      <PageHeader kicker="ON AIR" title={t("streamers_title")} sub={t("streamers_sub")} />
 
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 lg:gap-4">
         {STREAMERS.map((s, i) => {
@@ -65,7 +67,7 @@ function Streamers() {
                       <span className="rounded-full border border-white/25 bg-black/55 px-3 py-1 text-[11px] font-bold tracking-[0.2em] text-white/85 backdrop-blur-md">
                         OFFLINE
                       </span>
-                      <p className="text-xs text-white/55">مو على البث الحين</p>
+                      <p className="text-xs text-white/55">{t("streamers_offline")}</p>
                     </div>
                   </>
                 )}
@@ -131,7 +133,7 @@ function Streamers() {
                       : "inline-flex items-center gap-1 rounded-xl border border-white/20 bg-white/5 px-2.5 py-1 text-[11px] font-bold text-white/85 transition hover:bg-white/10"
                   }
                 >
-                  {isLive ? "فتح البث" : "فتح القناة"}
+                  {isLive ? t("streamers_open_live") : t("streamers_open_channel")}
                   <ExternalLink className="h-3 w-3" />
                 </a>
               </div>

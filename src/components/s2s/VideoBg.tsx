@@ -11,7 +11,6 @@ export function VideoBg() {
         ref={setVideoNode}
         src={HOME_BG_VIDEO}
         autoPlay
-        muted
         loop
         playsInline
         preload="auto"

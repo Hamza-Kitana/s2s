@@ -4,4 +4,4 @@
 - Member portraits live in `public/members/` and are referenced via `image` fields in gang-data.
 - Site-wide fixed video background (`HOME_BG_VIDEO` via SiteBackground); dimmer on non-home pages.
 - Site soundtrack is the background video audio (SiteMusic mute/volume controls).
-- Site is Arabic RTL, white-on-black tokens in :root (no .dark class).
+- Site is Arabic RTL by default with EN/AR toggle (`I18nProvider`); white-on-black tokens in :root (no .dark class).
